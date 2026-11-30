@@ -1,0 +1,273 @@
+---
+title: "Problem Set 3: Extension and Robustness"
+subtitle: "Leave-one-city-out IV estimates of segregation and poverty"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+  github_document: default
+params:
+  data_file: null
+  output_dir: "robustness_output"
+---
+
+# Purpose and specification
+
+This file reproduces the poverty robustness check for Ananat (2011).
+It runs independently of the main report, using the same specification as
+models `m2_12` (Black poverty) and `m2_11` (White poverty).
+
+Segregation (`dism1990`) is instrumented with the railroad division index
+(`herf`). Railroad track density (`lenper`) and an intercept enter both
+stages. Standard errors use HC1. Each outcome has one full-sample fit and
+121 fits omitting one city at a time.
+
+The file automatically looks for `aej_maindata_export.csv` or
+`aej_maindata.dta` beside this document, in `data/`, or one directory above.
+The optional `data_file` parameter overrides this search.
+Dependencies are AER, sandwich, lmtest, knitr and rmarkdown; haven is
+required only for Stata input. No packages are installed while knitting.
+
+The numerical benchmarks below were calculated independently in Python
+from the supplied CSV. This R implementation checks its results against
+those benchmarks when knitted; it was not knitted in the preparation
+environment because R was unavailable.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = TRUE)
+required <- c("AER", "sandwich", "lmtest", "knitr", "rmarkdown")
+missing <- required[!vapply(required, requireNamespace, logical(1),
+                            quietly = TRUE)]
+if (length(missing)) {
+  stop("Missing R packages: ", paste(missing, collapse = ", "))
+}
+out_dir <- params$output_dir
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+# Load the replication data
+
+```{r data}
+data_file <- params$data_file
+if (is.null(data_file) || !nzchar(data_file)) {
+  folders <- c(".", "data", "..", "../data")
+  candidates <- unlist(lapply(folders, function(folder) {
+    file.path(folder, c("aej_maindata_export.csv", "aej_maindata.dta"))
+  }), use.names = FALSE)
+  available <- candidates[file.exists(candidates)]
+  if (!length(available)) stop("Replication dataset not found.")
+  data_file <- available[1]
+}
+if (!file.exists(data_file)) stop("Data file does not exist: ", data_file)
+if (tolower(tools::file_ext(data_file)) == "dta") {
+  if (!requireNamespace("haven", quietly = TRUE)) {
+    stop("Package 'haven' is required for Stata input.")
+  }
+  raw <- as.data.frame(haven::read_dta(data_file))
+} else {
+  raw <- read.csv(data_file, stringsAsFactors = FALSE, check.names = FALSE)
+}
+required_columns <- c("name", "povrate_b", "povrate_w",
+                      "dism1990", "herf", "lenper")
+if (!all(required_columns %in% names(raw))) {
+  stop("Required columns are missing from the dataset.")
+}
+raw$name <- trimws(as.character(raw$name))
+if (!all(vapply(raw[required_columns[-1]], is.numeric, logical(1)))) {
+  stop("Regression variables must be numeric.")
+}
+cat("Input:", basename(data_file), "\nRows:", nrow(raw), "\n")
+```
+
+# Estimation
+
+Conventional coefficient tests use HC1 standard errors and a Student
+$t$ distribution with $N-3$ degrees of freedom. The first-stage statistic
+is the squared robust $t$-statistic on the excluded instrument.
+
+For the null hypothesis that the segregation coefficient equals zero,
+the robust Anderson--Rubin statistic is the HC1 Wald statistic on
+`herf` in the reduced-form poverty regression. Its reported $p$-value
+uses an asymptotic $\chi^2_1$ distribution. This test allows for weak
+instruments but still requires instrument validity and the relevant
+sampling assumptions.
+
+```{r estimation}
+robust_test <- function(model) {
+  lmtest::coeftest(model,
+                  vcov. = sandwich::vcovHC(model, type = "HC1"),
+                  df = stats::df.residual(model))
+}
+
+estimate <- function(d, outcome, omitted = "Full sample") {
+  iv <- AER::ivreg(
+    as.formula(paste(outcome, "~ lenper + dism1990 | lenper + herf")),
+    data = d, na.action = na.fail
+  )
+  fs <- lm(dism1990 ~ lenper + herf, data = d, na.action = na.fail)
+  rf <- lm(reformulate(c("lenper", "herf"), response = outcome),
+           data = d, na.action = na.fail)
+  if (iv$rank != 3L || fs$rank != 3L || rf$rank != 3L) {
+    stop("Rank-deficient model after omitting: ", omitted)
+  }
+  ct <- robust_test(iv)
+  ft <- robust_test(fs)
+  rt <- robust_test(rf)
+  ar <- unname(rt["herf", 3]^2)
+  ans <- data.frame(
+    outcome = outcome, omitted_city = omitted, n = nrow(d),
+    beta = unname(ct["dism1990", 1]),
+    se = unname(ct["dism1990", 2]),
+    p = unname(ct["dism1990", 4]),
+    first_stage_beta = unname(ft["herf", 1]),
+    first_stage_se = unname(ft["herf", 2]),
+    first_stage_F = unname(ft["herf", 3]^2),
+    reduced_form_beta = unname(rt["herf", 1]),
+    reduced_form_se = unname(rt["herf", 2]),
+    AR_stat = ar, AR_p = pchisq(ar, df = 1, lower.tail = FALSE)
+  )
+  if (!all(is.finite(as.matrix(ans[, -(1:2)])))) {
+    stop("Non-finite regression result after omitting: ", omitted)
+  }
+  ans
+}
+
+outcomes <- c("povrate_b", "povrate_w")
+runs <- lapply(outcomes, function(y) {
+  cols <- c("name", y, "dism1990", "herf", "lenper")
+  d <- raw[complete.cases(raw[, cols]), cols, drop = FALSE]
+  d <- d[order(d$name), , drop = FALSE]
+  if (nrow(d) != 121L || anyDuplicated(d$name) || any(!nzchar(d$name))) {
+    stop("Expected 121 complete observations with distinct city names.")
+  }
+  if (!all(is.finite(as.matrix(d[, -1])))) {
+    stop("Non-finite input values.")
+  }
+  base <- estimate(d, y)
+  loo <- do.call(rbind, lapply(seq_len(nrow(d)), function(j) {
+    estimate(d[-j, , drop = FALSE], y, d$name[j])
+  }))
+  list(baseline = base, loo = loo)
+})
+baseline <- do.call(rbind, lapply(runs, function(x) x$baseline))
+loo <- do.call(rbind, lapply(runs, function(x) x$loo))
+atlantic <- loo[loo$omitted_city == "atlantnj", , drop = FALSE]
+stopifnot(nrow(baseline) == 2L, nrow(loo) == 242L,
+          nrow(atlantic) == 2L, all(loo$n == 120L))
+```
+
+# Check against the previously calculated results
+
+The benchmarks are validation targets, not inputs to the regressions.
+Knitting stops if the new estimates disagree by more than $10^{-6}$.
+
+```{r validation}
+fields <- c("beta", "se", "p", "first_stage_F", "AR_p")
+expected <- rbind(
+  c( 0.2583900705, 0.1082733876, 0.0186015078, 16.5651813134, 0.0534409244),
+  c(-0.1957494808, 0.0648459972, 0.0031116181, 16.5651813134, 0.0010886989),
+  c( 0.0559490346, 0.4024524468, 0.8896731661,  1.9741425867, 0.8945455548),
+  c(-0.3889498744, 0.2813641397, 0.1694907216,  1.9741425867, 0.0336524393)
+)
+actual <- as.matrix(rbind(baseline, atlantic)[, fields])
+stopifnot(max(abs(actual - expected)) < 1e-6)
+cat("Baseline and Atlantic City omission match the numerical benchmarks.\n")
+```
+
+# Comparison with the main result
+
+```{r comparison}
+comparison <- data.frame(
+  Statistic = c(
+    "Full sample: coefficient", "Full sample: HC1 SE",
+    "Full sample: conventional p", "Full sample: first-stage statistic",
+    "Full sample: AR p", "Full sample: N",
+    "Without Atlantic City: coefficient", "Without Atlantic City: HC1 SE",
+    "Without Atlantic City: conventional p",
+    "Without Atlantic City: first-stage statistic",
+    "Without Atlantic City: AR p", "Without Atlantic City: N",
+    "LOO: minimum coefficient", "LOO: maximum coefficient",
+    "LOO: sign reversals", "LOO: conventional p >= 0.05",
+    "LOO: minimum first-stage statistic", "LOO: maximum first-stage statistic"
+  ), check.names = FALSE
+)
+for (k in seq_along(outcomes)) {
+  y <- outcomes[k]
+  b <- baseline[baseline$outcome == y, ]
+  a <- atlantic[atlantic$outcome == y, ]
+  l <- loo[loo$outcome == y, ]
+  comparison[[c("Black poverty", "White poverty")[k]]] <- c(
+    b$beta, b$se, b$p, b$first_stage_F, b$AR_p, b$n,
+    a$beta, a$se, a$p, a$first_stage_F, a$AR_p, a$n,
+    min(l$beta), max(l$beta), sum(sign(l$beta) != sign(b$beta)),
+    sum(l$p >= 0.05), min(l$first_stage_F), max(l$first_stage_F)
+  )
+}
+knitr::kable(comparison, digits = 4, row.names = FALSE)
+
+influence <- do.call(rbind, lapply(outcomes, function(y) {
+  l <- loo[loo$outcome == y, ]
+  b <- baseline[baseline$outcome == y, ]
+  data.frame(
+    outcome = y,
+    largest_coefficient_change = l$omitted_city[which.max(abs(l$beta - b$beta))],
+    weakest_first_stage = l$omitted_city[which.min(l$first_stage_F)],
+    sign_reversals = sum(sign(l$beta) != sign(b$beta)),
+    conventional_nonrejections = sum(l$p >= 0.05),
+    AR_nonrejections = sum(l$AR_p >= 0.05)
+  )
+}))
+knitr::kable(influence, row.names = FALSE)
+```
+
+# Implications
+
+The full-sample coefficients reproduce the report: approximately 0.258
+for Black poverty and -0.196 for White poverty. A 0.10 increase in the
+segregation index corresponds to changes of +2.58 and -1.96 percentage
+points, conditional on the IV assumptions.
+
+The estimated signs remain unchanged across all omissions. Atlantic City
+(`atlantnj`) produces the largest absolute coefficient change for both
+outcomes and reduces the first-stage statistic from 16.57 to 1.97.
+The Black poverty coefficient falls to 0.0559, while the White poverty
+coefficient becomes -0.3889. Both standard errors increase sharply.
+
+Conventional 2SLS tests cease to reject zero for both outcomes without
+Atlantic City. However, the robust Anderson--Rubin test still rejects zero
+for White poverty (p = 0.0337). For Black poverty, its p-value is 0.0534
+in the full sample and 0.8945 without Atlantic City. The evidence therefore
+differs across outcomes, and the magnitude estimates remain sensitive.
+
+Removing an influential city is a diagnostic, not a reason to discard a
+valid observation. The exercise does not establish the exclusion
+restriction or address spatial dependence. The omission samples overlap;
+their significance counts are descriptive, not independent replications.
+
+# Export results and record the environment
+
+Outputs include every fit, the comparison table in CSV and LaTeX, city
+influence summaries, sample membership, the input checksum, and R session
+information. Re-knitting replaces files in the chosen output directory.
+
+```{r export}
+write.csv(rbind(baseline, loo), file.path(out_dir, "all_estimates.csv"),
+          row.names = FALSE)
+write.csv(comparison, file.path(out_dir, "comparison.csv"), row.names = FALSE)
+write.csv(influence, file.path(out_dir, "influence_summary.csv"),
+          row.names = FALSE)
+write.csv(loo[, c("outcome", "omitted_city")],
+          file.path(out_dir, "sample_cities.csv"), row.names = FALSE)
+writeLines(
+  as.character(knitr::kable(comparison, format = "latex", digits = 4,
+                            row.names = FALSE, booktabs = FALSE)),
+  file.path(out_dir, "comparison_table.tex")
+)
+writeLines(c(paste("Input:", basename(data_file)),
+             paste("MD5:", unname(tools::md5sum(data_file)))),
+           file.path(out_dir, "input_provenance.txt"))
+writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo.txt"))
+cat("Results saved in:", out_dir, "\n")
+sessionInfo()
+```
+
