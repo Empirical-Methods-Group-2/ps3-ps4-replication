@@ -30,7 +30,22 @@ install.packages(c("haven", "AER", "lmtest", "sandwich",
                    "kableExtra", "rmarkdown"))
 ```
 
-R Markdown rendering also requires Pandoc (included with RStudio). Original R and package versions have not been verified.
+R Markdown rendering also requires Pandoc (included with RStudio).
+
+The replication package was successfully tested using R version
+4.4.2 (2024-10-31) with the following package versions:
+
+| Package | Version |
+|---|---|
+| haven | 2.5.5 |
+| AER | 1.2.16 |
+| lmtest | 0.9.40 |
+| sandwich | 3.1.1 |
+| dplyr | 1.2.0 |
+| ggplot2 | 4.0.2 |
+| knitr | 1.51 |
+| kableExtra | 1.4.0 |
+| rmarkdown | 2.30 |
 
 ## Reproducing the results
 
