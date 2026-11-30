@@ -1,0 +1,423 @@
+---
+title: "main_replication"
+output: pdf_document
+date: "2026-11-20"
+always_allow_html: true
+---
+``` {r}
+library(haven)
+library(AER)
+library(lmtest)
+library(sandwich)
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(kableExtra)
+
+aej_maindata <- read_dta("aej_maindata.dta")
+
+aej_maindata$area1910_scaled <- aej_maindata$area1910 / 1000
+aej_maindata$count1910_scaled <- aej_maindata$count1910 / 1000
+aej_maindata$passpc_scaled <- aej_maindata$passpc / 1000
+
+aej_maindata
+```
+
+``` {r}
+# ============================================================
+# Regression helper functions
+# ============================================================
+
+# OLS with heteroskedasticity-robust SEs (HC1)
+run_reg <- function(formula, dataset = aej_maindata, subset = NULL) {
+  if (!is.null(subset)) {
+    dataset <- dataset[which(subset), ]
+  }
+  model <- lm(formula, data = dataset)
+  print(coeftest(model, vcov. = vcovHC(model, type = "HC1")))
+  return(model)
+}
+
+
+# IV regression with heteroskedasticity-robust SEs (HC1)
+run_iv <- function(y, endog, instrument, controls = NULL,
+                   dataset = aej_maindata, subset = NULL) {
+
+  if (!is.null(subset)) {
+    dataset <- dataset[which(subset), ]
+  }
+  # Structural equation
+  rhs1 <- paste(c(controls, endog), collapse = " + ")
+  # Instrument equation
+  rhs2 <- paste(c(controls, instrument), collapse = " + ")
+  formula <- as.formula(
+    paste(y, "~", rhs1, "|", rhs2)
+  )
+
+  model <- ivreg(formula, data = dataset)
+  print(coeftest(model, vcov. = vcovHC(model, type = "HC1")))
+  return(model)
+}
+
+
+# OLS with clustered standard errors
+run_cluster_reg <- function(formula, cluster_var,
+                            dataset = aej_maindata, subset = NULL) {
+
+  if (!is.null(subset)) {
+    dataset <- dataset[which(subset), ]
+  }
+  model <- lm(formula, data = dataset)
+
+  # Align cluster variable with observations actually used by lm()
+  used_rows <- match(
+    rownames(model.frame(model)),
+    rownames(dataset)
+  )
+
+  cluster_ids <- dataset[[cluster_var]][used_rows]
+  cluster_vcov <- vcovCL(
+    model,
+    cluster = cluster_ids,
+    type = "HC1"
+  )
+  print(coeftest(model, vcov. = cluster_vcov))
+  return(model)
+}
+
+
+# IV regression with clustered standard errors
+run_cluster_iv <- function(y, endog, instrument, controls = NULL,
+                           cluster_var,
+                           dataset = aej_maindata, subset = NULL) {
+  if (!is.null(subset)) {
+    dataset <- dataset[which(subset), ]
+  }
+  rhs1 <- paste(c(controls, endog), collapse = " + ")
+  rhs2 <- paste(c(controls, instrument), collapse = " + ")
+  formula <- as.formula(
+    paste(y, "~", rhs1, "|", rhs2)
+  )
+  model <- ivreg(formula, data = dataset)
+
+  # Align cluster variable with observations actually used by ivreg()
+  used_rows <- match(
+    rownames(model.frame(model)),
+    rownames(dataset)
+  )
+
+  cluster_ids <- dataset[[cluster_var]][used_rows]
+  cluster_vcov <- vcovCL(
+    model,
+    cluster = cluster_ids,
+    type = "HC1"
+  )
+  print(coeftest(model, vcov. = cluster_vcov))
+  return(model)
+}
+```
+
+
+``` {r}
+# Figure 4 replication
+# Divide cities into high- and low-RDI groups
+rdi_median <- median(aej_maindata$herf, na.rm = TRUE)
+
+aej_maindata$rdi_group <- ifelse(
+  aej_maindata$herf >= rdi_median,
+  "High RDI",
+  "Low RDI"
+)
+
+aej_maindata$rdi_group <- factor(
+  aej_maindata$rdi_group,
+  levels = c("Low RDI", "High RDI")
+)
+
+figure4 <- ggplot(
+  aej_maindata,
+  aes(
+    x = closeness,
+    y = dism1990,
+    colour = rdi_group,
+    fill = rdi_group
+  )
+) +
+  geom_point(size = 2, alpha = 0.7) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = TRUE,
+    alpha = 0.15,
+    linewidth = 0.9
+  ) +
+  labs(
+    
+    x = "Distance from the South",
+    y = "1990 segregation",
+    colour = NULL,
+    fill = NULL
+  ) +
+  scale_x_continuous(limits = c(-1500, 0)) +
+  scale_y_continuous(limits = c(0, 1.0)) +
+  theme_classic() +
+  theme(
+    legend.position = "bottom"
+  )
+
+figure4
+
+```
+
+``` {r}
+m1_1  <- run_reg(dism1990 ~ herf + lenper)
+m1_2 <- run_reg(area1910_scaled ~ herf + lenper)
+m1_3  <- run_reg(count1910_scaled ~ herf + lenper)
+m1_4  <- run_reg(ethseg10 ~ herf + lenper)
+m1_5  <- run_reg(ethiso10 ~ herf + lenper)
+m1_6  <- run_reg(black1910 ~ herf + lenper)
+m1_7 <- run_reg(passpc_scaled ~ herf + lenper)
+m1_8  <- run_reg(black1920 ~ herf + lenper)
+m1_9  <- run_reg(ctyliterate1920 ~ herf + lenper)
+m1_10 <- run_reg(lfp1920 ~ herf + lenper)
+m1_11 <- run_reg(ctytrade_wkrs1920 ~ herf + lenper)
+m1_12 <- run_reg(ctymanuf_wkrs1920 ~ herf + lenper)
+m1_13 <- run_reg(ctyrail_wkrs1920 ~ herf + lenper)
+m1_14 <- run_reg(incseg ~ herf + lenper)
+
+m1_models <- list(
+  "Dissimilarity, 1990" = m1_1,
+  "City area, 1910" = m1_2,
+  "Population, 1910" = m1_3,
+  "Ethnic segregation, 1910" = m1_4,
+  "Ethnic isolation, 1910" = m1_5,
+  "Black population, 1910" = m1_6,
+  "Streetcars per capita" = m1_7,
+  "Black population, 1920" = m1_8,
+  "Literacy, 1920" = m1_9,
+  "Labour force participation, 1920" = m1_10,
+  "Trade workers, 1920" = m1_11,
+  "Manufacturing workers, 1920" = m1_12,
+  "Railroad workers, 1920" = m1_13,
+  "Income segregation" = m1_14
+)
+```
+
+``` {r}
+get_stars <- function(p) {
+  if (length(p) == 0 || is.na(p)) return("")
+  if (p < 0.01) return("***")
+  if (p < 0.05) return("**")
+  if (p < 0.10) return("*")
+  ""
+}
+
+get_m1_cell <- function(model, variable) {
+
+  results <- coeftest(
+    model,
+    vcov. = vcovHC(model, type = "HC1")
+  )
+
+  estimate <- results[variable, "Estimate"]
+  se <- results[variable, "Std. Error"]
+  p <- results[variable, ncol(results)]
+
+  paste0(
+    sprintf("%.3f", estimate),
+    get_stars(p),
+    "<br>(",
+    sprintf("%.3f", se),
+    ")"
+  )
+}
+
+m1_table <- data.frame(
+  Variable = c(
+    "Railroad Division Index (herf)",
+    "Track length per square kilometre (lenper)"
+  ),
+  check.names = FALSE
+)
+
+for (i in seq_along(m1_models)) {
+
+  model <- m1_models[[i]]
+
+  m1_table[[names(m1_models)[i]]] <- c(
+    get_m1_cell(model, "herf"),
+    get_m1_cell(model, "lenper")
+  )
+}
+
+m1_table <- rbind(
+  m1_table,
+  data.frame(
+    Variable = "Observations",
+    t(vapply(m1_models, nobs, numeric(1))),
+    check.names = FALSE
+  ),
+  data.frame(
+    Variable = "R-squared",
+    t(vapply(m1_models, function(x) summary(x)$r.squared, numeric(1))),
+    check.names = FALSE
+  )
+)
+
+kable(
+  m1_table,
+  format = "html",
+  escape = FALSE,
+  align = c("l", rep("c", 14)),
+  caption = "Table 1. Railroad Division Index and City Characteristics"
+) %>%
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    full_width = TRUE,
+    font_size = 10
+  ) %>%
+  scroll_box(width = "100%")
+```
+
+``` {r}
+# Table 2, Panel 1: OLS
+m2_1 <- run_reg(lngini_w ~ dism1990)
+m2_2 <- run_reg(lngini_b ~ dism1990)
+m2_3 <- run_reg(povrate_w ~ dism1990)
+m2_4 <- run_reg(povrate_b ~ dism1990)
+m2_5 <- run_reg(ln90w90b ~ dism1990)
+m2_6 <- run_reg(ln10w10b ~ dism1990)
+m2_7 <- run_reg(ln90w10b ~ dism1990)
+m2_8 <- run_reg(ln90b10w ~ dism1990)
+
+# Table 2, Panel B: IV (2SLS)
+m2_9  <- run_iv("lngini_w", "dism1990", "herf", "lenper")
+m2_10 <- run_iv("lngini_b", "dism1990", "herf", "lenper")
+m2_11 <- run_iv("povrate_w", "dism1990", "herf", "lenper")
+m2_12 <- run_iv("povrate_b", "dism1990", "herf", "lenper")
+m2_13 <- run_iv("ln90w90b", "dism1990", "herf", "lenper")
+m2_14 <- run_iv("ln10w10b", "dism1990", "herf", "lenper")
+m2_15 <- run_iv("ln90w10b", "dism1990", "herf", "lenper")
+m2_16 <- run_iv("ln90b10w", "dism1990", "herf", "lenper")
+
+# Table 2, Panel C: Falsification
+m2_17 <- run_reg(
+  lngini_w ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_18 <- run_reg(
+  lngini_b ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_19 <- run_reg(
+  povrate_w ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_20 <- run_reg(
+  povrate_b ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_21 <- run_reg(
+  ln90w90b ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_22 <- run_reg(
+  ln10w10b ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_23 <- run_reg(
+  ln90w10b ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+m2_24 <- run_reg(
+  ln90b10w ~ herf + lenper,
+  subset = aej_maindata$closeness < -400
+)
+```
+
+``` {r}
+ols_models <- list(
+  m2_1, m2_2, m2_3, m2_4,
+  m2_5, m2_6, m2_7, m2_8
+)
+
+iv_models <- list(
+  m2_9, m2_10, m2_11, m2_12,
+  m2_13, m2_14, m2_15, m2_16
+)
+
+falsification_models <- list(
+  m2_17, m2_18, m2_19, m2_20,
+  m2_21, m2_22, m2_23, m2_24
+)
+
+get_cell <- function(model, variable, dataset) {
+  model_rows <- rownames(model.frame(model))
+  data_rows <- rownames(dataset)
+
+  idx <- match(model_rows, data_rows)
+  cluster <- dataset$name[idx]
+
+  results <- lmtest::coeftest(
+    model,
+    vcov. = sandwich::vcovHC(model, type = "HC1")
+  )
+
+  estimate <- results[variable, "Estimate"]
+  se <- results[variable, "Std. Error"]
+  p <- results[variable, ncol(results)]
+
+  paste0(
+    sprintf("%.3f", estimate),
+    get_stars(p),
+    "<br>(",
+    sprintf("%.3f", se),
+    ")"
+  )
+}
+
+# Coefficient of interest for each panel
+ols_results <- sapply(
+  ols_models,
+  function(m) get_cell(m, "dism1990", aej_maindata)
+)
+
+iv_results <- sapply(
+  iv_models,
+  function(m) get_cell(m, "dism1990", aej_maindata)
+)
+
+falsification_results <- sapply(
+  falsification_models,
+  function(m) get_cell(m, "herf", aej_maindata)
+)
+
+table2 <- data.frame(
+  Outcome = c(
+    "Within-race Gini: Whites",
+    "Within-race Gini: Blacks",
+    "Poverty rate: Whites",
+    "Poverty rate: Blacks",
+    "90 white : 90 black",
+    "10 white : 10 black",
+    "90 white : 10 black",
+    "90 black : 10 white"
+  ),
+  OLS = unname(ols_results),
+  IV = unname(iv_results),
+  Falsification = unname(falsification_results)
+)
+
+kable(
+  table2,
+  caption = "Table 2. The Effects of Segregation on Poverty and Inequality among Blacks and Whites",
+  col.names = c(
+    "Outcome",
+    "OLS",
+    "2SLS",
+    "Reduced Form"
+  ),
+  align = c("l", "c", "c", "c"),
+  escape = FALSE
+)
+```
