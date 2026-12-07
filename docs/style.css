@@ -231,3 +231,59 @@ footer a {
         gap: 14px;
     }
 }
+
+
+/* Key findings box */
+
+.key-findings {
+    margin: 28px 0;
+    padding: 24px;
+}
+
+.key-findings h3 {
+    margin-top: 0;
+}
+
+.finding-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.finding-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--surface);
+    color: var(--accent);
+    border-radius: 8px;
+}
+
+.finding-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.finding-text strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.finding-text p {
+    margin: 0;
+}
+
+.findings-conclusion {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 24px;
+    margin-bottom: 0;
+    color: var(--primary);
+    font-weight: 500;
+}
+
