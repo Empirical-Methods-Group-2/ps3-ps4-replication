@@ -287,3 +287,41 @@ footer a {
     font-weight: 500;
 }
 
+
+/* Railroad division illustration */
+
+.railroad-figure {
+    max-width: 480px;
+    margin: 24px auto;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.railroad-figure h4 {
+    margin: 0 0 12px;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.railroad-figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.railroad-message {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary);
+    margin: 0 0 10px;
+}
+
+.railroad-figure figcaption {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
