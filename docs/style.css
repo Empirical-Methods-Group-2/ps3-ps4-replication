@@ -153,18 +153,49 @@ button:hover {
 
 /* Expandable exam questions */
 
-details {
+/* Expandable exam questions */
+
+.question-card {
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 16px;
-    margin: 12px 0;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
 }
 
-summary {
-    font-weight: bold;
+.question-card h3 {
+    margin-top: 0;
+}
+
+.question-card details {
+    margin-top: 16px;
+}
+
+.question-card summary {
+    display: inline-block;
+    background: var(--highlight);
     color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
+.question-card summary:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.question-card details[open] {
+    background: var(--highlight);
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.question-card details[open] summary {
+    background: var(--primary);
+    color: white;
+}
 /* Placeholder content */
 
 .placeholder {
