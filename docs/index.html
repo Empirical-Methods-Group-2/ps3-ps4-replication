@@ -1,20 +1,181 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Ananat (2011) - Interactive Replication</title>
+
+    <!-- Shared website design -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>The Wrong Side(s) of the Tracks</h1>
+    <!-- =====================================
+         WEBSITE HEADER
+         ===================================== -->
 
-    <p>An interactive replication of Ananat (2011).</p>
+    <header>
+        <p>Empirical Methods | University of Zurich | 2026</p>
 
-    <p>Empirical Methods | University of Zurich | Group 2</p>
+        <h1>The Wrong Side(s) of the Tracks</h1>
 
-    <p>Website under construction.</p>
+        <p>
+            The effects of racial segregation on
+            urban poverty and inequality
+        </p>
+
+        <p>An interactive replication of Ananat (2011)</p>
+    </header>
+
+
+    <!-- =====================================
+         NAVIGATION MENU
+         ===================================== -->
+
+    <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#results">Main findings</a>
+        <a href="#visualisation">Visualisation</a>
+        <a href="#questions">Test your knowledge</a>
+    </nav>
+
+
+    <!-- =====================================
+         INDIVIDUAL WEBSITE COMPONENTS
+         ===================================== -->
+
+    <main>
+
+        <!-- Paper summary -->
+        <section id="overview" data-component="summary.html">
+            <p>Loading summary...</p>
+        </section>
+
+        <!-- Interactive table -->
+        <section id="results" data-component="table.html">
+            <p>Loading table...</p>
+        </section>
+
+        <!-- Interactive chart -->
+        <section id="visualisation" data-component="chart.html">
+            <p>Loading chart...</p>
+        </section>
+
+        <!-- Exam-style questions -->
+        <section id="questions" data-component="questions.html">
+            <p>Loading questions...</p>
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         WEBSITE FOOTER
+         ===================================== -->
+
+    <footer>
+
+        <p>Empirical Methods | University of Zurich | Group 2</p>
+
+        <p>
+            <a href="https://doi.org/10.1257/app.3.2.34"
+               target="_blank" rel="noopener noreferrer">
+                Original paper
+            </a>
+            |
+            <a href="https://github.com/Empirical-Methods-Group-2/ps3-ps4-replication"
+               target="_blank" rel="noopener noreferrer">
+                Replication repository
+            </a>
+            |
+            <a href="https://doi.org/10.3886/E113786V1"
+               target="_blank" rel="noopener noreferrer">
+                Original data
+            </a>
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================
+         AUTOMATIC COMPONENT LOADER
+         ===================================== -->
+
+    <script>
+
+        async function loadComponent(container) {
+
+            const file = container.dataset.component;
+
+            try {
+
+                const response = await fetch(file);
+
+                if (!response.ok) {
+                    throw new Error("Could not load " + file);
+                }
+
+                container.innerHTML = await response.text();
+
+                // Execute scripts belonging to this component
+                const scripts = container.querySelectorAll("script");
+
+                for (const oldScript of scripts) {
+
+                    const newScript = document.createElement("script");
+
+                    for (const attribute of oldScript.attributes) {
+                        newScript.setAttribute(
+                            attribute.name,
+                            attribute.value
+                        );
+                    }
+
+                    newScript.textContent = oldScript.textContent;
+
+                    if (oldScript.src) {
+
+                        await new Promise((resolve, reject) => {
+                            newScript.onload = resolve;
+                            newScript.onerror = reject;
+                            oldScript.replaceWith(newScript);
+                        });
+
+                    } else {
+
+                        oldScript.replaceWith(newScript);
+
+                    }
+                }
+
+            } catch (error) {
+
+                container.textContent =
+                    "This section could not be loaded: " + file;
+
+                console.error(error);
+
+            }
+        }
+
+        async function loadWebsite() {
+
+            const components =
+                document.querySelectorAll("[data-component]");
+
+            for (const component of components) {
+                await loadComponent(component);
+            }
+        }
+
+        loadWebsite();
+
+    </script>
 
 </body>
+
 </html>
