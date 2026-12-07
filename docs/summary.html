@@ -50,6 +50,100 @@
     total amount of railroad track.
 </p>
 
+<figure class="railroad-figure">
+
+    <h4>Why the layout of railroad tracks matters</h4>
+
+    <svg viewBox="0 0 440 235" role="img"
+         aria-labelledby="railroad-title railroad-description"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <title id="railroad-title">
+            Low and high railroad division
+        </title>
+
+        <desc id="railroad-description">
+            Two hypothetical cities with equal total railroad length.
+            In City A, tracks are concentrated on one side.
+            In City B, tracks divide the city into smaller areas.
+        </desc>
+
+        <defs>
+            <pattern id="street-grid" width="20" height="20"
+                     patternUnits="userSpaceOnUse">
+                <rect width="20" height="20" fill="#edf1fa"/>
+                <path d="M20 0H0V20"
+                      fill="none" stroke="white" stroke-width="2"/>
+            </pattern>
+
+            <g id="railroad-track">
+                <line x1="0" y1="0" x2="0" y2="160"
+                      stroke="#031449" stroke-width="5"/>
+                <line x1="0" y1="0" x2="0" y2="160"
+                      stroke="white" stroke-width="2"/>
+                <line x1="0" y1="0" x2="0" y2="160"
+                      stroke="#031449" stroke-width="8"
+                      stroke-dasharray="1.5 6"/>
+            </g>
+        </defs>
+
+        <!-- City A -->
+
+        <rect x="25" y="10" width="160" height="160"
+              fill="url(#street-grid)" stroke="#aab7cc"/>
+
+        <use href="#railroad-track" x="40" y="10"/>
+        <use href="#railroad-track" x="52" y="10"/>
+        <use href="#railroad-track" x="64" y="10"/>
+        <use href="#railroad-track" x="76" y="10"/>
+
+        <text x="105" y="192" text-anchor="middle"
+              font-size="14" font-weight="bold" fill="#031449">
+            City A
+        </text>
+
+        <text x="105" y="210" text-anchor="middle"
+              font-size="12" fill="#64748b">
+            Low railroad division
+        </text>
+
+        <!-- City B -->
+
+        <rect x="255" y="10" width="160" height="160"
+              fill="url(#street-grid)" stroke="#aab7cc"/>
+
+        <use href="#railroad-track" x="308.33" y="10"/>
+        <use href="#railroad-track" x="361.67" y="10"/>
+
+        <use href="#railroad-track"
+             transform="translate(415 63.33) rotate(90)"/>
+        <use href="#railroad-track"
+             transform="translate(415 116.67) rotate(90)"/>
+
+        <text x="335" y="192" text-anchor="middle"
+              font-size="14" font-weight="bold" fill="#031449">
+            City B
+        </text>
+
+        <text x="335" y="210" text-anchor="middle"
+              font-size="12" fill="#64748b">
+            High railroad division
+        </text>
+
+    </svg>
+
+    <p class="railroad-message">
+        Same total length of railroad tracks,
+        different potential for residential segregation.
+    </p>
+
+    <figcaption>
+        Schematic illustration inspired by Ananat (2011).
+        Both cities are hypothetical.
+    </figcaption>
+
+</figure>
+
 <p>
     She uses these historical differences in city layouts to help
     distinguish the effects of segregation itself from other factors
