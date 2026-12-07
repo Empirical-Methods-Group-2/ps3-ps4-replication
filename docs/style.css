@@ -322,3 +322,38 @@ footer a {
     line-height: 1.4;
     color: var(--muted);
 }
+
+
+/* Two-column railroad section */
+
+.railroad-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.railroad-text p:first-child {
+    margin-top: 0;
+}
+
+.railroad-text p:last-child {
+    margin-bottom: 0;
+}
+
+.railroad-layout .railroad-figure {
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+/* Stack columns on smaller screens */
+
+@media (max-width: 760px) {
+    .railroad-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
