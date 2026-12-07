@@ -9,8 +9,9 @@
 :root {
     --background: #f5f6f8;
     --surface: #ffffff;
-    --primary: #24364a;
-    --accent: #46677d;
+    --primary: #031449;
+    --accent: #4166cc;
+    --highlight: #edf1fa;
     --text: #263238;
     --muted: #64748b;
     --border: #dce1e7;
@@ -100,7 +101,7 @@ h2 {
 /* Summary and highlight boxes */
 
 .highlight-box {
-    background: #edf2f6;
+    background: var(--highlight);
     border-left: 4px solid var(--accent);
     padding: 20px;
     margin: 20px 0;
@@ -125,7 +126,7 @@ th, td {
 }
 
 th {
-    background: #edf2f6;
+    background: var(--highlight);
 }
 
 /* Interactive controls */
@@ -147,7 +148,7 @@ button, select, summary {
 }
 
 button:hover {
-    background: #edf2f6;
+    background: var(--highlight);
 }
 
 /* Expandable exam questions */
