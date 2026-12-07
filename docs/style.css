@@ -1,0 +1,201 @@
+
+/* =========================================
+   PS4 - Shared Website Stylesheet
+   Empirical Methods | UZH | Group 2
+   ========================================= */
+
+/* Global design settings */
+
+:root {
+    --background: #f5f6f8;
+    --surface: #ffffff;
+    --primary: #24364a;
+    --accent: #46677d;
+    --text: #263238;
+    --muted: #64748b;
+    --border: #dce1e7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--background);
+}
+
+/* Website header */
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 50px 24px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 10px 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+header p {
+    margin: 8px 0;
+}
+
+/* Navigation */
+
+nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main content */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 24px;
+}
+
+h2, h3 {
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* Summary and highlight boxes */
+
+.highlight-box {
+    background: #edf2f6;
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* Tables */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #edf2f6;
+}
+
+/* Interactive controls */
+
+button, select, input {
+    font: inherit;
+}
+
+button, select {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: white;
+    color: var(--primary);
+}
+
+button, select, summary {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #edf2f6;
+}
+
+/* Expandable exam questions */
+
+details {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+summary {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Placeholder content */
+
+.placeholder {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* Footer */
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer a {
+    color: white;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+}
