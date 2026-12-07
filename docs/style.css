@@ -357,3 +357,20 @@ footer a {
         gap: 20px;
     }
 }
+
+/* Justified overview text */
+
+#overview > p,
+.railroad-text p {
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* Left-aligned text on smaller screens */
+
+@media (max-width: 760px) {
+    #overview > p,
+    .railroad-text p {
+        text-align: left;
+    }
+}
