@@ -203,6 +203,389 @@ button:hover {
     font-style: italic;
 }
 
+#interactive-chart {
+    width: 100%;
+    margin: 24px 0;
+}
+
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.group-control,
+.option-control,
+.colour-control,
+.size-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+}
+
+.group-control {
+    font-weight: 600;
+}
+
+.colour-control input[type="color"] {
+    width: 34px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.size-control {
+    gap: 10px;
+}
+
+.size-control input {
+    width: 100px;
+}
+
+#reset-chart {
+    padding: 8px 18px;
+    border: 1px solid #dce1e7;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+#reset-chart:hover {
+    background: #f3f5f8;
+}
+
+/* Chart layout */
+
+.chart-layout {
+    position: relative;
+    width: 100%;
+}
+
+#figure4-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Legend */
+
+.chart-legend-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    margin: 8px 0 20px;
+}
+
+.chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+#low-legend-dot {
+    background: #0012156a;
+}
+
+#high-legend-dot {
+    background: #182ab4;
+}
+
+/* SVG text */
+
+.chart-axis-label {
+    font-size: 13px;
+    fill: #344054;
+}
+
+.chart-axis-title {
+    font-size: 15px;
+    font-weight: 600;
+    fill: #172554;
+}
+
+/* Hover tooltip */
+
+.chart-tooltip {
+    position: absolute;
+    display: none;
+    z-index: 10;
+    padding: 12px 15px;
+    background: #ffffff;
+    color: #172033;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    font-size: 13px;
+    line-height: 1.7;
+    pointer-events: none;
+    max-width: 230px;
+}
+
+.chart-tooltip.visible {
+    display: block;
+}
+
+.chart-point {
+    cursor: pointer;
+    transition: r 0.15s ease, opacity 0.15s ease;
+}
+
+.chart-point:hover {
+    stroke: #172033;
+    stroke-width: 2;
+}
+
+.chart-caption {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+    .chart-controls {
+        gap: 12px;
+    }
+
+    .chart-legend-container {
+        gap: 20px;
+    }
+
+    .chart-legend-item {
+        font-size: 13px;
+    }
+}
+
+/* Threshold control */
+
+.threshold-control {
+    margin: 24px 0;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.threshold-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.threshold-header label {
+    font-weight: 600;
+}
+
+#threshold-value {
+    font-size: 20px;
+    color: #172554;
+}
+
+#rdi-threshold {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #4169a1;
+}
+
+.threshold-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+#reset-threshold {
+    margin-top: 14px;
+    padding: 7px 12px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#reset-threshold:hover {
+    background: #f1f5f9;
+}
+
+/* Chart controls */
+
+.chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 18px 0;
+}
+
+.chart-controls label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Chart */
+
+.chart-layout {
+    position: relative;
+    width: 100%;
+}
+
+#figure4-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Legend */
+
+.chart-legend-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin: 12px 0 25px;
+}
+
+.chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+#low-legend-dot {
+    background: #0012156a;
+}
+
+#high-legend-dot {
+    background: #182ab4;
+}
+
+/* Statistics */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.statistics-card {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+}
+
+.statistics-card h4 {
+    margin: 0 0 16px;
+}
+
+.low-rdi-card h4 {
+    color: #0012156a;
+}
+
+.high-rdi-card h4 {
+    color: #182ab4;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 14px;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-row span {
+    color: #64748b;
+}
+
+.stat-row strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tooltip */
+
+.chart-tooltip {
+    position: absolute;
+    display: none;
+    z-index: 10;
+    padding: 12px 15px;
+    background: white;
+    color: #172033;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    font-size: 13px;
+    line-height: 1.7;
+    pointer-events: none;
+}
+
+.chart-tooltip.visible {
+    display: block;
+}
+
+.chart-point {
+    cursor: pointer;
+}
+
+.chart-axis-label {
+    font-size: 13px;
+    fill: #344054;
+}
+
+.chart-axis-title {
+    font-size: 15px;
+    font-weight: 600;
+    fill: #172554;
+}
+
+.chart-caption {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .threshold-footer {
+        font-size: 10px;
+    }
+}
+
 /* Footer */
 
 footer {

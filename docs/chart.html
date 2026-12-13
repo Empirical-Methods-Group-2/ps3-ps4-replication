@@ -1,11 +1,918 @@
 <!-- Interactive chart -->
-
+<html lang="en">
+<body>
 <h2>Explore the evidence</h2>
 
-<p class="placeholder">
-    Interactive chart and explanation to be added.
-</p>
-
 <div id="interactive-chart">
-    <!-- Interactive chart goes here -->
+
+    <p>
+        This chart replicates Figure 4. Cities are classified
+        according to their Railroad Division Index (RDI) score. Adjust the threshold to
+        explore how the relationship between distance from
+        the South and segregation changes across groups. Hover over individual points to
+        see city-level details.
+    </p>
+
+    <!-- RDI threshold control -->
+    <div class="threshold-control">
+
+        <div class="threshold-header">
+            <label for="rdi-threshold">
+                RDI classification threshold
+            </label>
+
+            <strong id="threshold-value">0.742</strong>
+        </div>
+
+        <input
+            type="range"
+            id="rdi-threshold"
+            min="0.3"
+            max="1"
+            step="0.001"
+            value="0.74202442"
+        >
+
+        <div class="threshold-footer">
+            <span>0.300</span>
+
+            <span>
+                Original median:
+                <strong id="original-median">0.742</strong>
+            </span>
+
+            <span>1.000</span>
+        </div>
+
+        <button type="button" id="reset-threshold">
+            Reset to original median
+        </button>
+
+    </div>
+
+    <!-- Chart display controls -->
+    <div class="chart-controls">
+
+        <label>
+            <input type="checkbox" id="show-points" checked>
+            Individual cities
+        </label>
+
+        <label>
+            <input type="checkbox" id="show-trend" checked>
+            Regression lines
+        </label>
+
+    </div>
+
+    <!-- Scatter plot -->
+    <div class="chart-layout">
+
+        <svg
+            id="figure4-chart"
+            role="img"
+            aria-label="Scatter plot of distance from the South and 1990 segregation"
+        ></svg>
+
+        <div
+            id="chart-tooltip"
+            class="chart-tooltip"
+            aria-hidden="true"
+        ></div>
+
+    </div>
+
+    <!-- Legend -->
+    <div class="chart-legend-container">
+
+        <div class="chart-legend-item">
+            <span class="legend-dot" id="low-legend-dot"></span>
+            Low RDI
+        </div>
+
+        <div class="chart-legend-item">
+            <span class="legend-dot" id="high-legend-dot"></span>
+            High RDI
+        </div>
+
+    </div>
+
+    <!-- Regression statistics -->
+    <h3>Regression statistics</h3>
+
+    <p class="chart-caption">
+        Ordinary least squares estimates for each RDI group.
+    </p>
+
+    <div class="statistics-grid">
+
+        <div class="statistics-card low-rdi-card">
+
+            <h4>Low RDI</h4>
+
+            <div class="stat-row">
+                <span>Number of cities (n)</span>
+                <strong id="low-n">—</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Slope</span>
+                <strong id="low-slope">—</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>R-squared</span>
+                <strong id="low-r2">—</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Pearson correlation (r)</span>
+                <strong id="low-r">—</strong>
+            </div>
+
+        </div>
+
+        <div class="statistics-card high-rdi-card">
+
+            <h4>High RDI</h4>
+
+            <div class="stat-row">
+                <span>Number of cities (n)</span>
+                <strong id="high-n">—</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Slope</span>
+                <strong id="high-slope">—</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>R-squared</span>
+                <strong id="high-r2">—</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Pearson correlation (r)</span>
+                <strong id="high-r">—</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="chart-caption" id="analysis-summary">
+        Adjust the threshold to update the analysis.
+    </p>
+
 </div>
+<script>
+(() => {
+
+    const cityNames = {
+        atlantnj: "Atlantic City, NJ",
+        akronoh: "Akron, OH",
+        albanyny: "Albany, NY",
+        altoonpa: "Altoona, PA",
+        anaheica: "Anaheim, CA",
+        annarbmi: "Ann Arbor, MI",
+        aurorail: "Aurora, IL",
+        battlemi: "Battle Creek, MI",
+        beaverpa: "Beaver, PA",
+        bentonmi: "Benton Harbor, MI",
+        binghany: "Binghamton, NY",
+        bloomiin: "Bloomington, IN",
+        boiseid: "Boise, ID",
+        bouldeco: "Boulder, CO",
+        bridgect: "Bridgeport, CT",
+        brocktma: "Brockton, MA",
+        buffalny: "Buffalo, NY",
+        burlinvt: "Burlington, VT",
+        cantonoh: "Canton, OH",
+        champail: "Champaign, IL",
+        chicoca: "Chico, CA",
+        cincinoh: "Cincinnati, OH",
+        coloraco: "Colorado (verify full city name), CO",
+        danburct: "Danbury, CT",
+        daytonoh: "Dayton, OH",
+        decatuil: "Decatur, IL",
+        desmoiia: "Des Moines, IA",
+        detroimi: "Detroit, MI",
+        duluthmn: "Duluth, MN",
+        elmirany: "Elmira, NY",
+        eriepa: "Erie, PA",
+        eugeneor: "Eugene, OR",
+        fallrima: "Fall River, MA",
+        fitchbma: "Fitchburg, MA",
+        flintmi: "Flint, MI",
+        fortcoco: "Fort Collins, CO",
+        glensfny: "Glens Falls, NY",
+        grandfnd: "Grand Forks, ND",
+        grandrmi: "Grand Rapids, MI",
+        hamiltoh: "Hamilton, OH",
+        harrispa: "Harrisburg, PA",
+        hartfoct: "Hartford, CT",
+        iowaciia: "Iowa City, IA",
+        jacksomi: "Jackson, MI",
+        jamestny: "Jamestown, NY",
+        johnstpa: "Johnstown, PA",
+        jolietil: "Joliet, IL",
+        kalamami: "Kalamazoo, MI",
+        kankakil: "Kankakee, IL",
+        lancaspa: "Lancaster, PA",
+        lansinmi: "Lansing, MI",
+        lascrunm: "Las Cruces, NM",
+        lawrenma: "Lawrence, MA",
+        lawtonok: "Lawton, OK",
+        limaoh: "Lima, OH",
+        lorainoh: "Lorain, OH",
+        losangca: "Los Angeles, CA",
+        lowellma: "Lowell, MA",
+        manchenh: "Manchester, NH",
+        mansfioh: "Mansfield, OH",
+        mercedca: "Merced, CA",
+        middlect: "Middletown, CT",
+        minneamn: "Minneapolis, MN",
+        muskegmi: "Muskegon, MI",
+        newarknj: "Newark, NJ",
+        newbedma: "New Bedford, MA",
+        newhavct: "New Haven, CT",
+        newlonct: "New London, CT",
+        niagarny: "Niagara Falls, NY",
+        norwalct: "Norwalk, CT",
+        oaklanca: "Oakland, CA",
+        oklahook: "Oklahoma City, OK",
+        olympiwa: "Olympia, WA",
+        omahane: "Omaha, NE",
+        peoriail: "Peoria, IL",
+        philadpa: "Philadelphia, PA",
+        phoeniaz: "Phoenix, AZ",
+        pittsfma: "Pittsfield, MA",
+        portlame: "Portland, ME",
+        portlaor: "Portland, OR",
+        portsmnh: "Portsmouth, NH",
+        poughkny: "Poughkeepsie, NY",
+        puebloco: "Pueblo, CO",
+        readinpa: "Reading, PA",
+        reddinca: "Redding, CA",
+        renonv: "Reno, NV",
+        riversca: "Riverside, CA",
+        rochesny: "Rochester, NY",
+        rockfoil: "Rockford, IL",
+        saginami: "Saginaw, MI",
+        salemma: "Salem, MA",
+        salemor: "Salem, OR",
+        salinaca: "Salinas, CA",
+        sanfraca: "San Francisco, CA",
+        santabca: "Santa Barbara, CA",
+        santacca: "Santa Cruz, CA",
+        santarca: "Santa Rosa, CA",
+        scrantpa: "Scranton, PA",
+        seattlwa: "Seattle, WA",
+        spokanwa: "Spokane, WA",
+        springil: "Springfield, IL",
+        springma: "Springfield, MA",
+        statecpa: "State College, PA",
+        steubeoh: "Steubenville, OH",
+        stocktca: "Stockton, CA",
+        syracuny: "Syracuse, NY",
+        toledooh: "Toledo, OH",
+        trentonj: "Trenton, NJ",
+        tucsonaz: "Tucson, AZ",
+        uticany: "Utica, NY",
+        vancouwa: "Vancouver, WA",
+        vinelanj: "Vineland, NJ",
+        visalica: "Visalia, CA",
+        waterbct: "Waterbury, CT",
+        williapa: "Williamsport, PA",
+        worcesma: "Worcester, MA",
+        yakimawa: "Yakima, WA",
+        yorkpa: "York, PA",
+        youngsoh: "Youngstown, OH",
+        yubacica: "Yuba City, CA"
+    };
+
+    const container = document.getElementById("interactive-chart");
+    if (!container) return;
+
+    const svg = document.getElementById("figure4-chart");
+    const tooltip = document.getElementById("chart-tooltip");
+
+    const thresholdSlider = document.getElementById("rdi-threshold");
+    const thresholdValue = document.getElementById("threshold-value");
+
+    const resetButton = document.getElementById("reset-threshold");
+
+    const showPoints = document.getElementById("show-points");
+    const showTrend = document.getElementById("show-trend");
+
+    // Fixed group colours
+    const colors = {
+        "Low RDI": "#0012156a",
+        "High RDI": "#182ab4"
+    };
+
+    // Original chart threshold
+    let originalMedian = 0.74202442;
+
+    // Chart dimensions
+    const width = 1000;
+    const height = 560;
+
+    const margin = {
+        top: 25,
+        right: 30,
+        bottom: 85,
+        left: 85
+    };
+
+    const plotWidth = width - margin.left - margin.right;
+    const plotHeight = height - margin.top - margin.bottom;
+
+    const svgNamespace = "http://www.w3.org/2000/svg";
+
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+    // SVG helper
+    function createSvgElement(tag, attributes = {}) {
+
+        const element = document.createElementNS(
+            svgNamespace,
+            tag
+        );
+
+        Object.entries(attributes).forEach(([key, value]) => {
+            element.setAttribute(key, value);
+        });
+
+        return element;
+    }
+
+    // Axis scales
+    const scaleX = value =>
+        margin.left + ((value + 1500) / 1500) * plotWidth;
+
+    const scaleY = value =>
+        margin.top + (1 - value) * plotHeight;
+
+
+    // ==========================================
+    // 1. CLASSIFY CITIES
+    // ==========================================
+
+    function classifyCities(points, threshold) {
+
+        return points.map(point => ({
+
+            ...point,
+
+            rdi_group:
+                Number(point.herf) >= threshold
+                    ? "High RDI"
+                    : "Low RDI"
+
+        }));
+
+    }
+
+
+    // ==========================================
+    // 2. CALCULATE REGRESSION STATISTICS
+    // ==========================================
+
+    function calculateRegression(points) {
+
+        const n = points.length;
+
+        // Need at least two observations
+        if (n < 2) {
+            return null;
+        }
+
+        const meanX = points.reduce(
+            (sum, point) => sum + Number(point.closeness), 0
+        ) / n;
+
+        const meanY = points.reduce(
+            (sum, point) => sum + Number(point.dism1990), 0
+        ) / n;
+
+        let Sxx = 0;
+        let Syy = 0;
+        let Sxy = 0;
+
+        points.forEach(point => {
+
+            const x = Number(point.closeness);
+            const y = Number(point.dism1990);
+
+            Sxx += (x - meanX) ** 2;
+            Syy += (y - meanY) ** 2;
+            Sxy += (x - meanX) * (y - meanY);
+
+        });
+
+        // Handle cases where X has no variation
+        if (Sxx === 0) {
+            return null;
+        }
+
+        // Ordinary least squares
+        const slope = Sxy / Sxx;
+
+        const intercept = meanY - slope * meanX;
+
+        // Pearson correlation
+        const correlation =
+            Syy === 0
+                ? null
+                : Sxy / Math.sqrt(Sxx * Syy);
+
+        // R-squared
+        const rSquared =
+            correlation === null
+                ? null
+                : correlation ** 2;
+
+        // Regression line endpoints
+        const minX = Math.min(
+            ...points.map(point => Number(point.closeness))
+        );
+
+        const maxX = Math.max(
+            ...points.map(point => Number(point.closeness))
+        );
+
+        const minY = intercept + slope * minX;
+        const maxY = intercept + slope * maxX;
+
+        return {
+
+            n,
+
+            slope,
+
+            intercept,
+
+            correlation,
+
+            rSquared,
+
+            x1: minX,
+            y1: minY,
+
+            x2: maxX,
+            y2: maxY
+
+        };
+
+    }
+
+
+    // ==========================================
+    // 3. UPDATE STATISTICS DISPLAY
+    // ==========================================
+
+    function formatNumber(value, digits = 4) {
+
+        if (value === null || !Number.isFinite(value)) {
+            return "N/A";
+        }
+
+        return value.toFixed(digits);
+    }
+
+
+    function updateStatistics(group, stats) {
+
+        const prefix =
+            group === "Low RDI" ? "low" : "high";
+
+        document.getElementById(`${prefix}-n`).textContent =
+            stats ? stats.n : "N/A";
+
+        document.getElementById(`${prefix}-slope`).textContent =
+            stats ? formatNumber(stats.slope, 5) : "N/A";
+
+        document.getElementById(`${prefix}-r2`).textContent =
+            stats ? formatNumber(stats.rSquared) : "N/A";
+
+        document.getElementById(`${prefix}-r`).textContent =
+            stats ? formatNumber(stats.correlation) : "N/A";
+
+    }
+
+
+    // ==========================================
+    // 4. DRAW AXES
+    // ==========================================
+
+    function addText(x, y, content, className, anchor = "middle") {
+
+        const text = createSvgElement("text", {
+
+            x,
+            y,
+
+            "text-anchor": anchor,
+
+            class: className
+
+        });
+
+        text.textContent = content;
+
+        svg.appendChild(text);
+
+    }
+
+
+    function drawAxes() {
+
+        // Background
+        svg.appendChild(createSvgElement("rect", {
+
+            x: margin.left,
+            y: margin.top,
+
+            width: plotWidth,
+            height: plotHeight,
+
+            fill: "#ffffff",
+            stroke: "#dce1e7"
+
+        }));
+
+
+        // X-axis
+        [-1500, -1200, -900, -600, -300, 0].forEach(tick => {
+
+            const x = scaleX(tick);
+
+            svg.appendChild(createSvgElement("line", {
+
+                x1: x,
+                y1: margin.top,
+
+                x2: x,
+                y2: margin.top + plotHeight,
+
+                stroke: "#edf1fa"
+
+            }));
+
+            addText(
+                x,
+                margin.top + plotHeight + 24,
+                tick.toString(),
+                "chart-axis-label"
+            );
+
+        });
+
+
+        // Y-axis
+        [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(tick => {
+
+            const y = scaleY(tick);
+
+            svg.appendChild(createSvgElement("line", {
+
+                x1: margin.left,
+                y1: y,
+
+                x2: margin.left + plotWidth,
+                y2: y,
+
+                stroke: "#edf1fa"
+
+            }));
+
+            addText(
+                margin.left - 14,
+                y + 4,
+                tick.toFixed(tick % 1 ? 1 : 0),
+                "chart-axis-label",
+                "end"
+            );
+
+        });
+
+
+        // X-axis title
+        addText(
+            margin.left + plotWidth / 2,
+            height - 15,
+            "Distance from the South",
+            "chart-axis-title"
+        );
+
+
+        // Y-axis title
+        const yTitle = createSvgElement("text", {
+
+            x: 20,
+
+            y: margin.top + plotHeight / 2,
+
+            "text-anchor": "middle",
+
+            transform:
+                `rotate(-90 20 ${margin.top + plotHeight / 2})`,
+
+            class: "chart-axis-title"
+
+        });
+
+        yTitle.textContent = "1990 segregation";
+
+        svg.appendChild(yTitle);
+
+    }
+
+
+    // ==========================================
+    // 5. DRAW REGRESSION LINES
+    // ==========================================
+
+    function drawRegressionLine(group, stats) {
+
+        if (!stats || !showTrend.checked) {
+            return;
+        }
+
+        svg.appendChild(createSvgElement("line", {
+
+            x1: scaleX(stats.x1),
+            y1: scaleY(stats.y1),
+
+            x2: scaleX(stats.x2),
+            y2: scaleY(stats.y2),
+
+            stroke: colors[group],
+
+            "stroke-width": 3,
+
+            "stroke-linecap": "round"
+
+        }));
+
+    }
+
+
+    // ==========================================
+    // 6. DRAW INDIVIDUAL CITIES
+    // ==========================================
+
+    function drawPoints(points) {
+
+        if (!showPoints.checked) {
+            return;
+        }
+
+        points.forEach(point => {
+
+            const circle = createSvgElement("circle", {
+
+                cx: scaleX(Number(point.closeness)),
+
+                cy: scaleY(Number(point.dism1990)),
+
+                r: 5,
+
+                fill: colors[point.rdi_group],
+
+                "fill-opacity": 0.75,
+
+                stroke: "#ffffff",
+
+                "stroke-width": 1
+
+            });
+
+            circle.classList.add("chart-point");
+
+            // Hover tooltip
+            circle.addEventListener("mouseenter", () => {
+
+                tooltip.replaceChildren();
+
+                const details = [
+
+                    ["City", cityNames[point.name] || point.name],,
+
+                    [
+                        "Distance",
+                        Number(point.closeness).toFixed(2)
+                    ],
+
+                    [
+                        "1990 segregation",
+                        Number(point.dism1990).toFixed(3)
+                    ],
+
+                    [
+                        "RDI score",
+                        Number(point.herf).toFixed(3)
+                    ],
+
+                    ["Group", point.rdi_group]
+
+                ];
+
+                details.forEach(([label, value]) => {
+
+                    const row = document.createElement("div");
+
+                    const strong = document.createElement("strong");
+
+                    strong.textContent = `${label}: `;
+
+                    row.appendChild(strong);
+
+                    row.appendChild(
+                        document.createTextNode(value)
+                    );
+
+                    tooltip.appendChild(row);
+
+                });
+
+                tooltip.classList.add("visible");
+
+                tooltip.setAttribute("aria-hidden", "false");
+
+            });
+
+
+            circle.addEventListener("mousemove", event => {
+
+                const bounds = container
+                    .querySelector(".chart-layout")
+                    .getBoundingClientRect();
+
+                tooltip.style.left =
+                    `${event.clientX - bounds.left + 12}px`;
+
+                tooltip.style.top =
+                    `${event.clientY - bounds.top - 12}px`;
+
+            });
+
+
+            circle.addEventListener("mouseleave", () => {
+
+                tooltip.classList.remove("visible");
+
+                tooltip.setAttribute("aria-hidden", "true");
+
+            });
+
+
+            svg.appendChild(circle);
+
+        });
+
+    }
+
+
+    // ==========================================
+    // 7. UPDATE THE ENTIRE CHART
+    // ==========================================
+
+    function draw(data) {
+
+        while (svg.firstChild) {
+            svg.removeChild(svg.firstChild);
+        }
+
+        const threshold = Number(thresholdSlider.value);
+
+        // Update displayed threshold
+        thresholdValue.textContent = threshold.toFixed(3);
+
+        // Reclassify all cities
+        const classifiedPoints = classifyCities(
+            data.points,
+            threshold
+        );
+
+        // Separate observations into groups
+        const lowPoints = classifiedPoints.filter(
+            point => point.rdi_group === "Low RDI"
+        );
+
+        const highPoints = classifiedPoints.filter(
+            point => point.rdi_group === "High RDI"
+        );
+
+        // Calculate regression statistics
+        const lowStats = calculateRegression(lowPoints);
+
+        const highStats = calculateRegression(highPoints);
+
+        // Update statistics
+        updateStatistics("Low RDI", lowStats);
+
+        updateStatistics("High RDI", highStats);
+
+        // Draw chart
+        drawAxes();
+
+        drawRegressionLine("Low RDI", lowStats);
+
+        drawRegressionLine("High RDI", highStats);
+
+        drawPoints(classifiedPoints);
+
+        // Update summary
+        document.getElementById("analysis-summary").textContent =
+            `At an RDI threshold of ${threshold.toFixed(3)}, ` +
+            `${lowPoints.length} cities are classified as Low RDI ` +
+            `and ${highPoints.length} cities as High RDI.`;
+
+    }
+
+
+    // ==========================================
+    // 8. LOAD DATA AND ATTACH EVENTS
+    // ==========================================
+
+    fetch("chart-data.json")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Could not load chart data.");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            // Use the actual median from the JSON file
+            originalMedian = Number(data.median_herf);
+
+            // Initialise slider to original median
+            thresholdSlider.value = originalMedian;
+
+            document.getElementById("original-median").textContent =
+                originalMedian.toFixed(3);
+
+            // Initial chart
+            draw(data);
+
+            // Update whenever threshold changes
+            thresholdSlider.addEventListener("input", () => {
+                draw(data);
+            });
+
+            // Reset to original median
+            resetButton.addEventListener("click", () => {
+
+                thresholdSlider.value = originalMedian;
+
+                draw(data);
+
+            });
+
+            // Display options
+            showPoints.addEventListener("change", () => {
+                draw(data);
+            });
+
+            showTrend.addEventListener("change", () => {
+                draw(data);
+            });
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+
+            svg.innerHTML = "";
+
+            const errorText = createSvgElement("text", {
+
+                x: width / 2,
+                y: height / 2,
+
+                "text-anchor": "middle",
+
+                class: "chart-error"
+
+            });
+
+            errorText.textContent = error.message;
+
+            svg.appendChild(errorText);
+
+        });
+
+})();
+</script>
+</body>
+</html>
