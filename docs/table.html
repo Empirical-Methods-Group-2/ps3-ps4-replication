@@ -1,11 +1,156 @@
 <!-- Interactive table -->
 
 <h2>Main results</h2>
-
-<p class="placeholder">
-    Interactive regression table and explanation to be added.
-</p>
-
-<div id="interactive-table" class="table-container">
-    <!-- Interactive table goes here -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segregation, poverty and inequality · Ananat (2011) · Table 2</title>
+<style>
+:root{--ink:#162f32;--muted:#53686a;--rule:#d9e0dd;--teal:#00665a;--pale:#e0f2ec;--paper:#f6f7f3;--green:#103e3d;--gold:#f3c779}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ce7924;outline-offset:3px}button:hover{background:#edf2ef}a{color:var(--teal);text-underline-offset:3px}h1,h2,p{margin:0}small{font-size:12px}main,header{width:min(1240px,94%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:19px 0;border-bottom:1px solid #cbd6d1}.brand,.actions,.btn,.row,.tabs,.toolbar,.bottom{display:flex;align-items:center}.brand{gap:11px;font-size:12px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase}.brand svg{width:32px;height:32px}.actions{gap:8px}.btn{border:1px solid #ccd8d3;background:white;padding:8px 13px;gap:8px;border-radius:7px;font-size:13px;font-weight:600;justify-content:center}.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#165553}
+.intro{padding:28px 0 25px}.kicker,.group th,.eyebrow{font-size:11px;line-height:1.5;letter-spacing:1.55px;text-transform:uppercase;font-weight:750;color:var(--teal)}h1{font:normal clamp(32px,3.45vw,50px)/1.12 Georgia,serif;letter-spacing:-1.3px;margin:7px 0 10px}.dek{font-size:15px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 347px;gap:22px;align-items:start}.panel{border:1px solid var(--rule);border-radius:13px;background:white;overflow:hidden}.toolbar{justify-content:space-between;padding:15px 17px;gap:10px;flex-wrap:wrap}.tabs{background:#f0f3f1;padding:4px;gap:2px;border-radius:8px}.tabs button{font-weight:550;padding:7px 11px;font-size:13px;color:#485d5e;border-radius:6px;white-space:nowrap}.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #19362f22;color:var(--teal)}select{background:white;border:1px solid #cfdbd6;border-radius:7px;padding:8px 9px;font-size:13px;font-weight:550}.tablewrap{width:100%;overflow:auto}table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}thead th{border-block:1px solid var(--rule);padding:12px 4px;background:#fafbf9;font-size:14px;font-weight:650}thead th:first-child,tbody th{text-align:left;padding-left:21px}thead th:first-child{width:34%}thead small{font-weight:400;color:var(--muted);display:block;font-size:11px;margin-top:2px}tbody th,td{border-bottom:1px solid #e8eeea}tbody th{font-size:14px;font-weight:550;line-height:1.3;padding-right:6px}.group th{background:#f2f6f3;padding-top:7px;padding-bottom:7px;font-size:10px;color:#45635e}td{text-align:center;padding:3px}td button{width:100%;min-height:55px;display:block;padding:5px 2px;line-height:1.24;border-radius:7px}td button:hover{background:#eef6f2}td button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #188171;color:#005e51;background:var(--pale)}.num{font-weight:650;font-size:16px;position:relative;display:inline-block}.stars{font-size:10px;color:var(--teal);position:absolute;top:0;left:calc(100% + 2px);letter-spacing:.2px}.sub{display:block;margin-top:4px;font-size:12px;color:var(--muted)}.foot{font-size:12px;color:var(--muted);padding:14px 20px;line-height:1.65}.foot b{color:var(--teal)}.help{display:block;margin-top:4px}.hero{background:var(--green);color:#fff;padding:21px 23px 17px}.hero .eyebrow{color:#aedcd0;font-size:10px}.row{justify-content:space-between;gap:10px}.tag{font-size:11px;color:#dbf2e9;border-radius:6px;border:1px solid #ffffff44;padding:3px 8px;font-weight:650}.hero h2{font:normal 25px/1.2 Georgia,serif;margin:13px 0 4px}.hero #metric{font-size:12px;color:#b9d7d0}.big{font:normal 45px/1.15 Georgia,serif;letter-spacing:-.9px;margin:12px 0 5px}.ci{font-size:12px;color:#d1e6df;font-variant-numeric:tabular-nums}.plot{width:100%;display:block;margin-top:9px}.measures{padding-top:13px;border-top:1px solid #ffffff38;display:grid;grid-template-columns:1.1fr 1fr .65fr;font-size:12px;color:#c3ded7;gap:8px}.measures strong{font-weight:600;color:white;display:block;font-size:16px;font-variant-numeric:tabular-nums;margin-top:3px}.body{padding:20px 22px}.body h3{font-size:15px;line-height:1.35;margin:0 0 12px}.body p{font-size:13px;color:var(--muted)}.range{font-size:13px;font-weight:500}.range output{font-weight:750;color:var(--teal);padding:3px 9px;border-radius:5px;background:var(--pale);font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--teal);width:100%;margin:14px 0 0;cursor:pointer}.scale{font-size:11px;color:var(--muted)}#effect{line-height:1.5;font-size:14px;margin:12px 0 0;color:var(--ink)}#effect strong{color:var(--teal)}.body hr{border:0;border-top:1px solid var(--rule);margin:18px 0 15px}.body .formula{font:12px/1.55 ui-monospace,Consolas,monospace;background:#f3f6f3;padding:9px;border-radius:6px;margin-top:10px;overflow-wrap:anywhere}.back{display:none}details{margin-top:20px;border-block:1px solid #d3dcd7;padding:14px 0}summary{font-size:14px;font-weight:600;cursor:pointer}.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:14px 0 4px;font-size:13px;line-height:1.6;color:var(--muted)}.methods strong{color:var(--ink)}.bottom{align-items:flex-start;justify-content:space-between;padding:20px 0 30px;gap:14px;color:var(--muted);font-size:12px}.bottom p{max-width:850px}.bottom button{white-space:nowrap;color:var(--teal);text-decoration:underline;text-underline-offset:3px}dialog{width:min(900px,94vw);border:1px solid var(--rule);padding:22px;border-radius:13px}dialog::backdrop{background:#102c2e90}dialog h2{font-size:20px}textarea{width:100%;height:55vh;resize:vertical;margin:16px 0;border:1px solid #cad5d0;font:12px/1.5 monospace;padding:12px;white-space:pre;background:#f8faf8}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:1030px){.layout{grid-template-columns:minmax(0,1fr) 311px;gap:14px}.toolbar{padding:12px}.tabs button{padding:6px 8px}.num{font-size:14px}.sub{font-size:11px}tbody th,thead th{font-size:13px}thead th:first-child,tbody th{padding-left:12px}.body,.hero{padding:18px}.stars{font-size:9px}}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.back{display:block;margin-top:14px;font-size:13px;color:var(--teal)}#detail{scroll-margin:12px;display:grid;grid-template-columns:1fr 1fr}.methods{grid-template-columns:1fr;gap:10px}.hero h2{margin-top:12px}.brand{font-size:11px}.bottom{flex-wrap:wrap}}
+@media(max-width:600px){main,header{width:95%}header{padding:12px 0}.brand{gap:7px;font-size:10px;letter-spacing:1px}.brand svg{width:27px;height:27px}.actions{gap:5px}.btn{padding:7px 9px;font-size:12px}.print span{display:none}.intro{padding:21px 4px}.kicker{font-size:10px}.dek{font-size:13px}.toolbar{gap:9px;padding:10px}.tabs{width:100%;justify-content:space-between}.tabs button{flex:1;font-size:12px;padding:6px 4px}.toolbar select{width:100%;font-size:12px}thead th:first-child{width:30%}thead th,tbody th{font-size:11.5px}thead th{padding:9px 1px}thead small{font-size:10px}.num{font-size:13px}.stars{font-size:8px;letter-spacing:0;left:100%}td{padding:2px 1px}td button{min-height:58px;padding:4px 0}.sub{font-size:10px}.interval{font-size:10px;white-space:normal;line-height:1.3;word-spacing:-1px}thead th:first-child,tbody th{padding-left:8px}.foot{padding:12px}.group th{font-size:9px;letter-spacing:1.2px}#detail{display:block}.body,.hero{padding:20px}.plot{max-height:98px}.brand span{max-width:95px}.bottom{padding:15px 4px 24px}.hero h2{font-size:24px}.hide-sm{display:none}}
+@media print{body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,header{width:100%}.actions,.toolbar,.back,#source,input,.scale,.help{display:none}.layout{display:block}#detail{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid;margin-top:15px}td button{min-height:41px}.intro{padding:12px 0}.panel{break-inside:avoid}.foot{padding:10px}.tablewrap{overflow:visible}h1{font-size:29px}.bottom{padding:10px 0}details{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#103e3d"></rect><g fill="#a0d8c7"><circle cx="9" cy="20" r="2"></circle><circle cx="15" cy="24" r="2"></circle><circle cx="21" cy="12" r="2"></circle><circle cx="27" cy="16" r="2"></circle></g><path d="M7 28 29 8" stroke="#f3c779" stroke-width="2.2"></path></svg><span>Empirical Methods</span></div>
+<div class="actions"><button class="btn print" onclick="window.print()" aria-label="Print current view"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"></path></svg><span>Print</span></button><button id="csv" class="btn primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg>Export CSV</button></div>
+</header>
+<main>
+<section class="intro"><div class="kicker">Ananat (2011) &nbsp; / &nbsp; Table 2 replication</div><h1>Segregation, poverty and inequality</h1>
+<p class="dek">Select an estimate to explore its uncertainty and interpret the change in the outcome.</p></section>
+<div class="layout">
+<section class="panel" id="results" aria-label="Main regression results">
+<div class="toolbar"><div class="tabs" aria-label="Filter outcomes" role="group"><button data-group="all" aria-pressed="true">All outcomes</button><button data-group="gini" aria-pressed="false">Gini</button><button data-group="poverty" aria-pressed="false">Poverty</button><button data-group="ratio" aria-pressed="false">Income ratios</button></div>
+<label><span class="sr">Values below estimates</span><select id="stat"><option value="se">Standard errors</option><option value="ci">95% intervals</option><option value="p">p-values</option></select></label></div>
+<div class="tablewrap"><table><caption class="sr">Regression coefficients by outcome and model. Select a cell for details.</caption>
+<thead><tr><th scope="col">Outcome<small id="count"></small></th><th scope="col">OLS<small>121 cities</small></th><th scope="col">2SLS<small>121 cities</small></th><th scope="col">Falsification<small>29 cities</small></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="foot"><b>*</b> p &lt; 0.10 &nbsp; <b>**</b> p &lt; 0.05 &nbsp; <b>***</b> p &lt; 0.01 <span class="hide-sm">&nbsp; · &nbsp;</span> <span id="note"></span>
+<span class="help">The first two columns estimate segregation coefficients. The last column tests the railroad division index in a restricted sample.</span></div>
+</section>
+<aside class="panel" id="detail" tabindex="-1" aria-label="Selected estimate">
+<div class="hero" aria-live="polite"><div class="row"><span class="eyebrow">Selected estimate</span><span class="tag" id="model"></span></div><h2 id="outcome"></h2><p id="metric"></p><div class="big" id="beta"></div><div class="ci" id="ci"></div><div id="plot"></div><div class="measures" id="measures"></div></div>
+<div class="body"><h3>Interpret the estimate</h3><div class="row range"><label id="deltaLabel" for="delta"></label><output for="delta" id="amount"></output></div><input type="range" id="delta" min="1" max="20" step="1" value="10"><div class="row scale"><span>+0.01</span><span>+0.20</span></div><p id="effect" aria-live="polite"></p><hr><p id="explain"></p><div class="formula" id="formula"></div><button class="back" id="back">↑ Back to the table</button></div>
+</aside></div>
+<details><summary>How to read the models and income ratios</summary><div class="methods">
+<p><strong>OLS</strong> estimates the association between segregation and the outcome with an intercept. <strong>2SLS</strong> instruments segregation with the railroad division index (RDI) and includes track density in both stages. A causal interpretation requires a valid instrument.</p>
+<p><strong>Falsification</strong> uses only cities with <code>closeness &lt; −400</code>. This reduced-form regression controls for track density. Its coefficient measures an association with RDI. A weak or insignificant association cannot establish the exclusion restriction.</p>
+<p><strong>Units and tests.</strong> The Gini indices and income ratios are logged. P90 and P10 denote the 90th and 10th income percentiles within each group. Percentage changes use 100 × (exp(β × Δ) − 1). Poverty rates use 100 × β × Δ percentage points. Two-sided tests and 95% intervals use HC1 standard errors and Student’s t with residual degrees of freedom. Conventional IV inference can be sensitive to weak instruments.</p></div></details>
+<footer class="bottom"><p>Source · Elizabeth O. Ananat (2011), <a href="https://doi.org/10.1257/app.3.2.34" target="_blank" rel="noopener noreferrer">The Wrong Side(s) of the Tracks</a>. Estimates recalculated from the replication data using the group’s Table 2 specifications. CSV export includes all three models for the visible outcomes.</p><button id="source">View HTML source</button></footer>
+</main>
+<dialog id="sourceBox"><div class="row"><h2>Complete HTML source</h2><button class="btn" id="close">Close</button></div><textarea readonly="" id="code" aria-label="Complete HTML source" spellcheck="false"></textarea><div class="actions"><button class="btn primary" id="copy">Copy HTML</button><button class="btn" id="save">Download HTML</button></div></dialog>
+<script>
+'use strict';
+const original='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const models={"lngini_w":{"ols":{"b":-0.07940215126081095,"se":0.036977057890118126,"n":121,"df":119,"p":0.03379491708846641,"lo":-0.1526204190207764,"hi":-0.006183883500845519},"iv":{"b":-0.3344616257385755,"se":0.09927508293898056,"n":121,"df":118,"p":0.0010195538474169566,"lo":-0.5310533175269172,"hi":-0.13786993395023378},"check":{"b":-0.11042145433153122,"se":0.06582907574294122,"n":29,"df":26,"p":0.10544838341022052,"lo":-0.2457350574397997,"hi":0.02489214877673726}},"lngini_b":{"ols":{"b":0.45948371362180085,"se":0.09281425642694842,"n":121,"df":119,"p":0.0000024657479927435395,"lo":0.275702215937354,"hi":0.6432652113062477},"iv":{"b":0.8750673458804018,"se":0.4090530674982749,"n":121,"df":118,"p":0.0344756380419753,"lo":0.06503090783356003,"hi":1.6851037839272436},"check":{"b":0.16650475520692049,"se":0.4243665828523473,"n":29,"df":26,"p":0.6979898101129688,"lo":-0.7057932486223679,"hi":1.0388027590362088}},"povrate_w":{"ols":{"b":-0.07278915122212172,"se":0.01949177908786278,"n":121,"df":119,"p":0.00029026514313743745,"lo":-0.11138482058592553,"hi":-0.03419348185831792},"iv":{"b":-0.19574948084602886,"se":0.06484599716047702,"n":121,"df":118,"p":0.003111618062904243,"lo":-0.32416220949935926,"hi":-0.06733675219269844},"check":{"b":-0.03607844047022996,"se":0.0349744166627765,"n":29,"df":26,"p":0.31177607815617353,"lo":-0.1079693835199296,"hi":0.035812502579469684}},"povrate_b":{"ols":{"b":0.18177832952819825,"se":0.04533462257626173,"n":121,"df":119,"p":0.00010649494520759912,"lo":0.09201124896571866,"hi":0.27154541009067784},"iv":{"b":0.2583900704517793,"se":0.10827338763555909,"n":121,"df":118,"p":0.018601507750634894,"lo":0.04397928558229994,"hi":0.4728008553212587},"check":{"b":-0.13624203160010007,"se":0.09383753515813391,"n":29,"df":26,"p":0.15849266241335777,"lo":-0.3291278475673318,"hi":0.056643784367131716}},"ln90w90b":{"ols":{"b":0.11111980577047793,"se":0.08627005394865171,"n":121,"df":119,"p":0.2002289152260274,"lo":-0.05970351739518416,"hi":0.28194312893614004},"iv":{"b":-0.13084605249144007,"se":0.31209796546872876,"n":121,"df":118,"p":0.6757980498103677,"lo":-0.7488849925637363,"hi":0.4871928875808561},"check":{"b":-0.44329030368769096,"se":0.21692537552524377,"n":29,"df":26,"p":0.05125721500749932,"lo":-0.8891867990684941,"hi":0.002606191693112214}},"ln10w10b":{"ols":{"b":1.2951751252085957,"se":0.24942748921963337,"n":121,"df":119,"p":8.668920389180616e-7,"lo":0.8012837846198254,"hi":1.789066465797366},"iv":{"b":2.726896156815292,"se":0.8671358235977662,"n":121,"df":118,"p":0.002103734392501355,"lo":1.0097311489941212,"hi":4.444061164636462},"check":{"b":-0.13508125286191328,"se":0.5319192212366226,"n":29,"df":26,"p":0.8015312286439185,"lo":-1.228456871093793,"hi":0.9582943653699666}},"ln90w10b":{"ols":{"b":1.1718538410375068,"se":0.2824140371503764,"n":121,"df":119,"p":0.0000628797629601427,"lo":0.61264584096633,"hi":1.7310618411086836},"iv":{"b":1.7887360130309984,"se":0.7581925655230766,"n":121,"df":118,"p":0.019956587188472336,"lo":0.28730831592052564,"hi":3.290163710141471},"check":{"b":-0.4487417218535424,"se":0.5575966971361992,"n":29,"df":26,"p":0.4282458579701747,"lo":-1.5948981477070454,"hi":0.6974147039999608}},"ln90b10w":{"ols":{"b":-0.2344411457103682,"se":0.13100018579911182,"n":121,"df":119,"p":0.07605769673336173,"lo":-0.49383459742703073,"hi":0.024952306006294306},"iv":{"b":-0.8073140446574959,"se":0.38437699866607106,"n":121,"df":118,"p":0.03783059080979697,"lo":-1.5684851483747733,"hi":-0.046142940940218535},"check":{"b":0.12962992920438646,"se":0.24849361469275286,"n":29,"df":26,"p":0.6063208133743604,"lo":-0.38115601111135133,"hi":0.6404158695201242}}};
+const labels={ols:'OLS',iv:'2SLS',check:'Falsification'};
+const groups={gini:'Within-group inequality · log Gini',poverty:'Poverty rate',ratio:'Between-group income ratios · log'};
+const rows=[
+ ['lngini_w','gini','White residents','White Gini index'],
+ ['lngini_b','gini','Black residents','Black Gini index'],
+ ['povrate_w','poverty','White residents','White poverty rate'],
+ ['povrate_b','poverty','Black residents','Black poverty rate'],
+ ['ln90w90b','ratio','White P90 / Black P90','White P90 / Black P90'],
+ ['ln10w10b','ratio','White P10 / Black P10','White P10 / Black P10'],
+ ['ln90w10b','ratio','White P90 / Black P10','White P90 / Black P10'],
+ ['ln90b10w','ratio','Black P90 / White P10','Black P90 / White P10']
+];
+const $=id=>document.getElementById(id);
+let group='all',key='povrate_b',model='iv';
+const visible=()=>rows.filter(r=>group==='all'||r[1]===group);
+const num=(x,n=3)=>x.toFixed(n).replace('-','−');
+const pv=x=>x<.0001?'<0.0001':x.toFixed(4);
+const stars=p=>p<.01?'***':p<.05?'**':p<.10?'*':'';
+const ci=r=>'['+num(r.lo)+', '+num(r.hi)+']';
+function render(){
+ const stat=$('stat').value;
+ $('note').textContent={se:'HC1 standard errors in parentheses.',ci:'95% confidence intervals in brackets.',p:'Two-sided p-values below coefficients.'}[stat];
+ const list=visible();
+ $('count').textContent=list.length+' of 8 outcomes';
+ let html='',prev='';
+ for(const [id,g,name,title] of list){
+  if(prev!==g)html+='<tr class="group"><th colspan="4">'+groups[g]+'</th></tr>';
+  prev=g;
+  html+='<tr><th scope="row">'+name+'</th>';
+  for(const [m,label] of Object.entries(labels)){
+   const r=models[id][m];
+   const second=stat==='se'?'('+num(r.se)+')':stat==='ci'?ci(r):'p '+(r.p<.0001?'&lt; 0.0001':'= '+pv(r.p));
+   html+='<td><button data-key="'+id+'" data-m="'+m+'" aria-pressed="'+(id===key&&m===model)+'" aria-label="'+title+', '+label+', coefficient '+num(r.b)+', '+second+'"><span class="num">'+num(r.b)+'<sup class="stars">'+stars(r.p)+'</sup></span><span class="sub '+(stat==='ci'?'interval':'')+'">'+second+'</span></button></td>';
+  }
+  html+='</tr>';
+ }
+ $('rows').innerHTML=html;
+ document.querySelectorAll('[data-group]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.group===group)));
+ details();
+}
+function details(){
+ const r=models[key][model], info=rows.find(x=>x[0]===key),check=model==='check';
+ $('model').textContent=labels[model];
+ $('outcome').textContent=info[3];
+ $('metric').textContent=check?'Railroad division index coefficient':'Segregation coefficient';
+ $('beta').textContent=num(r.b,4);
+ $('ci').textContent='95% confidence interval  '+ci(r);
+ const size=Math.max(Math.abs(r.lo),Math.abs(r.hi))*1.12;
+ const x=v=>150+v*126/size;
+ $('plot').innerHTML='<svg class="plot" role="img" aria-label="Coefficient and 95% confidence interval. '+(r.lo<=0&&r.hi>=0?'Interval includes zero.':'Interval excludes zero.')+'" viewBox="0 0 300 78"><path d="M24 46H276" stroke="#739997"/><path d="M150 5V49" stroke="#aecbc5" stroke-dasharray="3 3"/><path d="M'+x(r.lo)+' 19v14m0-7H'+x(r.hi)+'m0-7v14" fill="none" stroke="#f3c779" stroke-width="2.5"/><circle cx="'+x(r.b)+'" cy="26" r="5.7" fill="#f3c779" stroke="#103e3d" stroke-width="2"/><g text-anchor="middle" stroke="none" fill="#c3ded7" font-size="11"><text x="24" y="64">'+num(-size,2)+'</text><text x="150" y="64">0</text><text x="276" y="64">'+num(size,2)+'</text></g></svg>';
+ $('measures').innerHTML='<div>HC1 SE<strong>'+num(r.se,4)+'</strong></div><div>p-value<strong>'+pv(r.p).replace('<','&lt;')+'</strong></div><div>Cities<strong>'+r.n+'</strong></div>';
+ $('deltaLabel').textContent=check?'Increase in RDI':'Increase in segregation';
+ $('explain').textContent={
+  ols:'OLS measures the association with segregation across all 121 cities, without additional controls.',
+  iv:'2SLS uses the railroad division index as an instrument for segregation and controls for track density. A causal reading depends on the IV assumptions.',
+  check:'This check estimates the association with the railroad division index (RDI) in 29 cities with closeness below −400, controlling for track density.'
+ }[model];
+ $('formula').textContent=key+' ~ '+{ols:'dism1990',iv:'lenper + dism1990 | lenper + herf',check:'lenper + herf'}[model];
+ effect();
+}
+function effect(){
+ const step=Number($('delta').value)/100, r=models[key][model];
+ const isRate=key.startsWith('povrate'),value=100*(isRate?r.b*step:Math.expm1(r.b*step));
+ const amount=num(Math.abs(value),2)+(isRate?' percentage points':'%');
+ const outcome=rows.find(x=>x[0]===key)[3];
+ $('amount').textContent='+'+step.toFixed(2);
+ $('delta').setAttribute('aria-valuetext','Increase by '+step.toFixed(2));
+ $('effect').innerHTML='The estimated '+(isRate?'poverty rate':key.startsWith('lngini')?'Gini index':'income ratio')+' is <strong>'+amount+' '+(value<0?'lower':'higher')+'</strong> for this change.'+(r.p>=.05?' The 95% interval includes zero.':'');
+}
+$('rows').addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return;
+ key=btn.dataset.key;model=btn.dataset.m;
+ document.querySelectorAll('td button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+ details();
+ if(innerWidth<=880){$('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'});}
+});
+$('back').onclick=()=>{const active=document.querySelector('td button[aria-pressed=true]'); active.focus({preventScroll:true});active.scrollIntoView({block:'center'});};
+document.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
+ group=btn.dataset.group;
+ if(!visible().some(x=>x[0]===key)) key=visible()[0][0];
+ render();
+});
+$('stat').onchange=render;$('delta').oninput=effect;
+function download(data,type,file){
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+ a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
+$('csv').onclick=()=>{
+ const out=[['outcome','variable','model','regressor','track_density_control','sample','n','coefficient','hc1_se','p_value','df','ci95_lower','ci95_upper']];
+ for(const [id,g,name,title] of visible())for(const [m,label] of Object.entries(labels)){
+  const r=models[id][m];
+  out.push([title,id,label,m==='check'?'herf':'dism1990',m!=='ols',m==='check'?'closeness < -400':'Full sample',r.n,r.b,r.se,r.p,r.df,r.lo,r.hi]);
+ }
+ download(out.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8','ananat_table2_'+group+'.csv');
+};
+$('source').onclick=()=>{$('code').value=original;$('copy').textContent='Copy HTML';$('sourceBox').showModal();};
+$('close').onclick=()=>$('sourceBox').close();
+$('copy').onclick=async()=>{
+ $('code').select();
+ try{await navigator.clipboard.writeText(original);$('copy').textContent='Copied';}
+ catch(e){$('copy').textContent=document.execCommand('copy')?'Copied':'Select and copy';}
+};
+$('save').onclick=()=>download(original,'text/html;charset=utf-8','ananat_table2.html');
+render();
+</script></body></html>
 </div>
